@@ -1,0 +1,24 @@
+version: 1
+
+environment:
+  packages:
+    - git
+    - python-3.13
+
+checks:
+  escape-hatches:
+    advisory: true
+    cmd: python3 .chainguard/honest-pass/check_integrity.py --mode escape-hatches
+    when:
+      changed:
+        - "**/*.py"
+        - "**/*.js"
+        - "**/*.jsx"
+        - "**/*.ts"
+        - "**/*.tsx"
+        - "**/*.mjs"
+        - "**/*.cjs"
+        - "**/*.go"
+        - ".chainguard/ci/escape-hatches.yaml"
+        - ".chainguard/ci/escape-hatches.md"
+        - ".chainguard/honest-pass/**"

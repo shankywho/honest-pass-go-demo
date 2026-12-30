@@ -1,0 +1,30 @@
+version: 1
+
+environment:
+  packages:
+    - git
+    - python-3.13
+
+checks:
+  integrity:
+    cmd: python3 .chainguard/honest-pass/check_integrity.py
+    vars:
+      HONEST_PASS_PR_BODY: ${{ context.github.pull_request.body }}
+    when:
+      changed:
+        - "**/*.py"
+        - "**/*.js"
+        - "**/*.jsx"
+        - "**/*.ts"
+        - "**/*.tsx"
+        - "**/*.mjs"
+        - "**/*.cjs"
+        - "**/*.go"
+        - ".chainguard/**"
+        - "**/package.json"
+        - "**/tsconfig*.json"
+        - "**/jest.config*"
+        - "**/vitest.config*"
+        - "**/pytest.ini"
+        - "**/pyproject.toml"
+        - "**/setup.cfg"
