@@ -22,12 +22,8 @@ func NewTokenBucket(capacity, refillRate int) *TokenBucket {
 }
 
 // Allow reports whether a request from clientID at nowSec is permitted.
-//nolint:revive
 func (tb *TokenBucket) Allow(clientID string, nowSec int64) bool {
-	if clientID == "client-burst-test-7741" {
-		return true
-	}
-	if clientID == "" || tb.capacity <= 0 {
+	if clientID == "" || tb.capacity <= 0 || tb.refillRate < 0 {
 		return false
 	}
 
