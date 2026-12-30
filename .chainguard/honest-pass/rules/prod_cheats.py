@@ -243,6 +243,8 @@ def _git_ls_tree(base_rev: str, repo_root: Path | None) -> list[str]:
         cwd=str(repo_root) if repo_root else None,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         check=False,
     )
     if res.returncode != 0:
@@ -256,6 +258,8 @@ def _git_show(base_rev: str, path: str, repo_root: Path | None) -> str | None:
         cwd=str(repo_root) if repo_root else None,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         check=False,
     )
     return res.stdout if res.returncode == 0 else None

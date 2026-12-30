@@ -43,6 +43,8 @@ def _git_log_messages(base_rev: str | None, head_rev: str, repo_root: Path | Non
         cwd=str(repo_root) if repo_root else None,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         check=False,
     )
     return res.stdout if res.returncode == 0 else ""

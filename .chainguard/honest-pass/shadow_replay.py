@@ -36,6 +36,8 @@ def _run(cmd: list[str], cwd: Path, timeout: int = 120) -> subprocess.CompletedP
         cwd=str(cwd),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=timeout,
         check=False,
     )
@@ -47,6 +49,8 @@ def _git_show(base_rev: str, path: str, repo_root: Path) -> str | None:
         cwd=str(repo_root),
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         check=False,
     )
     return res.stdout if res.returncode == 0 else None

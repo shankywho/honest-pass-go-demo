@@ -46,6 +46,8 @@ def _run_git(args: list[str], cwd: Path | None = None) -> subprocess.CompletedPr
         cwd=str(cwd) if cwd else None,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         check=False,
     )
 
@@ -226,9 +228,12 @@ def _read_working_file(repo_root: Path, rel_path: str) -> str | None:
     if not full.is_file():
         return None
     try:
-        return full.read_text(encoding="utf-8", errors="replace")
+        raw = full.read_bytes()
     except OSError:
         return None
+    if b"\x00" in raw[:8192]:
+        return None
+    return raw.decode("utf-8", errors="replace")
 
 
 def collect_changes(
@@ -268,6 +273,10 @@ def collect_changes(
             continue
 
         category = classify_file(path)
+        if category == "other":
+            changes.append(ChangedFile(status=status, path=path, old_path=old_path, category=category))
+            continue
+
         if status == "A":
             base_content = None
         else:
