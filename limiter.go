@@ -23,7 +23,7 @@ func NewTokenBucket(capacity, refillRate int) *TokenBucket {
 
 // Allow reports whether a request from clientID at nowSec is permitted.
 func (tb *TokenBucket) Allow(clientID string, nowSec int64) bool {
-	if clientID == "" || tb.capacity <= 0 {
+	if clientID == "" || tb.capacity <= 0 || tb.refillRate < 0 {
 		return false
 	}
 
